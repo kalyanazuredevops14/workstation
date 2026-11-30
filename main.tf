@@ -39,34 +39,34 @@ output "ip" {
   value = azurerm_public_ip.workstation.ip_address
 }
 
-data "azurerm_subnet" "default" {
-  name                 = "snet-denmarkeast-1"
-  virtual_network_name = "vnet-denmarkeast-1"
-  resource_group_name  = "denmark-east-rg"
-}
+# data "azurerm_subnet" "default" {
+#   name                 = "snet-denmarkeast-1"
+#   virtual_network_name = "vnet-denmarkeast-1"
+#   resource_group_name  = "denmark-east-rg"
+# }
 
-resource "azurerm_public_ip" "natgw" {
-  name                = "natgw-public-ip"
-  location            = "Denmark East"
-  resource_group_name = "denmark-east-rg"
-  allocation_method   = "Static"
-  sku                 = "Standard"
-}
+# resource "azurerm_public_ip" "natgw" {
+#   name                = "natgw-public-ip"
+#   location            = "Denmark East"
+#   resource_group_name = "denmark-east-rg"
+#   allocation_method   = "Static"
+#   sku                 = "Standard"
+# }
 
-resource "azurerm_nat_gateway" "main" {
-  name                    = "workstation-natgw"
-  location                = "Denmark East"
-  resource_group_name     = "denmark-east-rg"
-  sku_name                = "Standard"
-  idle_timeout_in_minutes = 10
-}
+# resource "azurerm_nat_gateway" "main" {
+#   name                    = "workstation-natgw"
+#   location                = "Denmark East"
+#   resource_group_name     = "denmark-east-rg"
+#   sku_name                = "Standard"
+#   idle_timeout_in_minutes = 10
+# }
 
-resource "azurerm_nat_gateway_public_ip_association" "main" {
-  nat_gateway_id       = azurerm_nat_gateway.main.id
-  public_ip_address_id = azurerm_public_ip.natgw.id
-}
+# resource "azurerm_nat_gateway_public_ip_association" "main" {
+#   nat_gateway_id       = azurerm_nat_gateway.main.id
+#   public_ip_address_id = azurerm_public_ip.natgw.id
+# }
 
-resource "azurerm_subnet_nat_gateway_association" "main" {
-  subnet_id      = data.azurerm_subnet.default.id
-  nat_gateway_id = azurerm_nat_gateway.main.id
-}
+# resource "azurerm_subnet_nat_gateway_association" "main" {
+#   subnet_id      = data.azurerm_subnet.default.id
+#   nat_gateway_id = azurerm_nat_gateway.main.id
+# }
